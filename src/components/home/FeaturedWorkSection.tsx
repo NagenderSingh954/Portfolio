@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
+import { FiGithub } from "react-icons/fi";
 import { RiGeminiFill } from "react-icons/ri";
 import { PROJECTS, type ProjectItem } from "../../data/siteData";
 import { cn } from "../../lib/utils";
@@ -188,6 +190,52 @@ export function FeaturedWorkSection({
                         ))}
                       </div>
                     )}
+
+                    {/* Live Demo & GitHub Action Buttons */}
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      {(() => {
+                        const liveUrl = project.liveLink || project.ctaLink;
+                        return liveUrl ? (
+                          <a
+                            href={liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full bg-white text-black dark:bg-black dark:text-white px-4 py-2 text-xs font-CodeFont font-semibold hover:opacity-90 active:scale-95 transition"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            {project.ctaText || "Live Demo"}
+                          </a>
+                        ) : (
+                          <span
+                            title="Live link coming soon"
+                            className="inline-flex items-center gap-2 rounded-full bg-white/10 text-white/50 dark:bg-black/10 dark:text-black/50 border border-white/15 dark:border-black/15 px-4 py-2 text-xs font-CodeFont font-semibold cursor-not-allowed select-none"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            {project.ctaText || "Live Demo"}
+                          </span>
+                        );
+                      })()}
+
+                      {project.githubLink ? (
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-white/20 dark:border-black/20 bg-white/5 dark:bg-black/5 text-white dark:text-black px-4 py-2 text-xs font-CodeFont font-semibold hover:bg-white/15 dark:hover:bg-black/10 active:scale-95 transition"
+                        >
+                          <FiGithub className="w-3.5 h-3.5" />
+                          GitHub
+                        </a>
+                      ) : (
+                        <span
+                          title="GitHub link coming soon"
+                          className="inline-flex items-center gap-2 rounded-full border border-white/15 dark:border-black/15 bg-white/5 dark:bg-black/5 text-white/40 dark:text-black/40 px-4 py-2 text-xs font-CodeFont font-semibold cursor-not-allowed select-none"
+                        >
+                          <FiGithub className="w-3.5 h-3.5" />
+                          GitHub
+                        </span>
+                      )}
+                    </div>
                   </motion.div>
                 </div>
               </motion.article>

@@ -11,6 +11,7 @@ export interface ProjectItem {
   description: string;
   ctaText: string;
   ctaLink: string;
+  liveLink?: string | null;
   githubLink?: string | null;
   thumbnail: string;
   content: {
@@ -90,6 +91,7 @@ export const PROJECTS: ProjectItem[] = [
       "A full-stack competitive programming platform designed for developers to participate in coding contests, solve algorithmic challenges, and compete with others. Built with React, Node.js, and PostgreSQL, featuring secure authentication, role-based access, and automated code execution powered by Judge0.",
     ctaText: "Live Demo",
     ctaLink: "",
+    liveLink: "https://code-arena-sigma-nine.vercel.app/",
     githubLink: "https://github.com/NagenderSingh954/DevArena",
     thumbnail: "/images/project-instareplica.png",
     content: {
@@ -118,9 +120,10 @@ export const PROJECTS: ProjectItem[] = [
   slug: "devmeet-collaborative-coding-platform",
   description:
     "A real-time collaborative development platform built with React, Node.js, and Socket.IO — enabling developers to code together through shared code editing, live chat, integrated terminal, live previews, and peer-to-peer video/audio communication.",
-  ctaText: "Explore Project",
-  ctaLink: "/work",
-  githubLink: "https://github.com/nagendersingh954",
+  ctaText: "Live Demo",
+  ctaLink: "",
+  liveLink: "",
+  githubLink: "https://github.com/NagenderSingh954/DevMeet",
   thumbnail: "/images/DevMeet.png",
   content: {
     features: [
@@ -139,7 +142,43 @@ export const PROJECTS: ProjectItem[] = [
     { color: "#00D8FF", icon: "SiWebrtc", name: "WebRTC" },
     { color: "#ffffff", icon: "SiMonaco", name: "Monaco Editor" },
   ],
+},
+
+{
+  _id: "8f72c1a9-4e63-4b85-a921-7d3f6c0e52ab",
+  title: "EduPlus - AI-Powered Education Platform",
+  slug: "eduplus-ai-powered-education-platform",
+  description:
+    "An AI-powered education management platform built with React.js, Node.js, Express.js, and MongoDB — enabling students to track attendance, submit assignments, monitor academic performance, and receive AI-powered study guidance, while teachers can manage attendance, assignments, and student progress through a centralized dashboard.",
+  ctaText: "Live Demo",
+  ctaLink: "",
+  liveLink: "",
+  githubLink: "https://github.com/NagenderSingh954/EduPlus",
+  thumbnail: "/images/EduPlus.png",
+  content: {
+    features: [
+      "Developed dedicated student and teacher dashboards with role-based authentication using JWT.",
+      "Implemented attendance management, allowing teachers to mark attendance and students to monitor their attendance records.",
+      "Built an assignment management system where teachers can manage assignments and students can upload their submissions.",
+      "Integrated Gemini API and OpenAI API to provide AI-powered study assistance and personalized academic guidance.",
+      "Created student performance tracking features to help teachers monitor academic progress and identify learning gaps.",
+      "Integrated Twilio WhatsApp messaging to enable direct communication between students and teachers.",
+      "Designed a responsive and user-friendly interface using React.js and Tailwind CSS for seamless access across devices."
+    ],
+  },
+  stacks: [
+    { color: "#61DAFB", icon: "FaReact", name: "React.js" },
+    { color: "#38BDF8", icon: "SiTailwindcss", name: "Tailwind CSS" },
+    { color: "#68A063", icon: "FaNodeJs", name: "Node.js" },
+    { color: "#ffffff", icon: "SiExpress", name: "Express.js" },
+    { color: "#47A248", icon: "SiMongodb", name: "MongoDB" },
+    { color: "#F7DF1E", icon: "SiJsonwebtokens", name: "JWT" },
+    { color: "#4285F4", icon: "SiGoogle", name: "Gemini API" },
+    { color: "#10A37F", icon: "SiOpenai", name: "OpenAI API" },
+    { color: "#F22F46", icon: "SiTwilio", name: "Twilio" },
+  ],
 }
+
 
 ];
 
@@ -151,9 +190,9 @@ export const EDUCATION: EducationItem[] = [
     boardOrUniversity: "Mumbai University",
     date: "2024 – 2027",
     scoreLabel: "GPA",
-    scoreValue: "9.1",
+    scoreValue: "9.6",
     highlights: [
-      "Maintaining a 9.1 GPA across core Information Technology, programming, and software engineering coursework.",
+      "Maintaining a 9.6 GPA across core Information Technology, programming, and software engineering coursework.",
       "Focusing on Data Structures & Algorithms, Database Management Systems (MySQL & MongoDB), Operating Systems, and Full-Stack Web Development.",
       "Building practical AI, Machine Learning, and Computer Vision projects using Python, TensorFlow, PyTorch, Scikit-learn, OpenCV, YOLO, and Streamlit.",
       "Actively developing scalable web applications with React, Node.js, and modern Git workflows.",
@@ -185,10 +224,10 @@ export const EDUCATION: EducationItem[] = [
     scoreValue: "86%",
     highlights: [
       "Scored 86% in the Maharashtra State Board Higher Secondary Certificate (HSC) examinations.",
-      "Built a strong foundation in Mathematics, Physics, and Computer Science / Information Technology.",
-      "Developed foundational programming skills in C and C++, sharpening analytical and problem-solving thinking.",
+      "Built a strong foundation in Mathematics, Organization of Commerec, Information Technology.",
+     
     ],
-    skills: ["C", "C++", "Mathematics", "Computer Science", "Problem Solving"],
+    skills: ["Mathematics", "Organization of Commerec", "Information Technology"],
   },
   {
     _id: "edu-10th-ssc",
@@ -200,10 +239,10 @@ export const EDUCATION: EducationItem[] = [
     scoreValue: "81%",
     highlights: [
       "Achieved 81% in the Maharashtra State Board Secondary School Certificate (SSC) examinations.",
+      "Secored 2nd Rank in whole School",
       "Demonstrated strong academic consistency across Mathematics, Science, and foundational computing.",
-      "Sparked an early curiosity for software, logical reasoning, and building things with technology.",
     ],
-    skills: ["Mathematics", "Science", "Foundational Computing", "Analytical Thinking"],
+    skills: ["Mathematics", "Science", "Foundational Computing", "Political Science"],
   },
 ];
 

@@ -41,25 +41,42 @@ export function ProjectDetailPage() {
         </p>
 
         <div className="flex flex-wrap gap-3 mb-10">
-          {project.ctaLink && (
-            <a
-              href={project.ctaLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white text-black dark:bg-black dark:text-white px-5 py-2.5 text-sm font-alata hover:opacity-90 transition"
-            >
-              <ExternalLink className="w-4 h-4" /> {project.ctaText || "Live Demo"}
-            </a>
-          )}
-          {project.githubLink && (
+          {(() => {
+            const liveUrl = project.liveLink || project.ctaLink;
+            return liveUrl ? (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white text-black dark:bg-black dark:text-white px-5 py-2.5 text-sm font-alata hover:opacity-90 transition"
+              >
+                <ExternalLink className="w-4 h-4" /> {project.ctaText || "Live Demo"}
+              </a>
+            ) : (
+              <span
+                title="Live link coming soon"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 text-white/50 dark:bg-black/10 dark:text-black/50 border border-white/15 dark:border-black/15 px-5 py-2.5 text-sm font-alata cursor-not-allowed select-none"
+              >
+                <ExternalLink className="w-4 h-4" /> {project.ctaText || "Live Demo"}
+              </span>
+            );
+          })()}
+          {project.githubLink ? (
             <a
               href={project.githubLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 dark:border-black/20 text-white dark:text-black px-5 py-2.5 text-sm font-alata hover:bg-white/10 dark:hover:bg-black/10 transition"
             >
-              <FiGithub className="w-4 h-4" /> View Source
+              <FiGithub className="w-4 h-4" /> GitHub
             </a>
+          ) : (
+            <span
+              title="GitHub link coming soon"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 dark:border-black/15 text-white/40 dark:text-black/40 px-5 py-2.5 text-sm font-alata cursor-not-allowed select-none"
+            >
+              <FiGithub className="w-4 h-4" /> GitHub
+            </span>
           )}
         </div>
 

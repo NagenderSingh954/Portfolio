@@ -204,8 +204,9 @@ export function Footer() {
                 />
               </div>
             </Link>
-            <p className="text-sm font-alata leading-relaxed">
-              I&apos;m Nagender – a full-stack developer &amp; problem solver. Thanks for visiting my site!
+            <p className="text-xl font-alata leading-relaxed">
+              I&apos;m Nagender – a full-stack developer. Thank you for visiting my personal portfolio website. Connect with me over socials.
+
             </p>
           </div>
 
@@ -241,7 +242,7 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-center justify-center text-xs font-medium gap-4">
           <div className="flex flex-col md:flex-row items-center font-CodeFont justify-center gap-3 md:gap-4 text-white/50 dark:text-black/50">
             <p className="tracking-wide text-white/70 dark:text-black/70">
-              © {CURRENT_YEAR} Nagender Singh. All rights reserved.
+              © {CURRENT_YEAR} Build With Love By Nagender Singh.
             </p>
             <span className="hidden md:block w-1 h-1 rounded-full bg-white/20 dark:bg-black/20" />
             <div className="flex items-center gap-3">
