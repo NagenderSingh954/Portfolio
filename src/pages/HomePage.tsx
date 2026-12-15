@@ -18,7 +18,7 @@ export function HomePage() {
         <MoreAboutMeSection />
       </div>
       <SkillsToolsSection />
-      {/* <ResponsiveShowcaseSection /> */}
+     
       <FeaturedWorkSection headingLevel="h2" />
       <CreativeSpaceSection />
       <Footer />

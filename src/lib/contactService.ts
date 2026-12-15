@@ -15,7 +15,7 @@ export interface ContactResult {
 }
 
 export async function sendContactMessage(payload: ContactPayload): Promise<ContactResult> {
-  // Honeypot trap for automated bots
+
   if (payload.honey?.trim()) {
     return { ok: true, message: "Message sent." };
   }
@@ -65,7 +65,7 @@ export async function sendContactMessage(payload: ContactPayload): Promise<Conta
     return { ok: true, message: "Message delivered to Nagender's inbox." };
   }
 
-  // Default zero-config delivery to nagendersingh954@gmail.com via FormSubmit AJAX
+  
   const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL)}`, {
     method: "POST",
     headers: {
